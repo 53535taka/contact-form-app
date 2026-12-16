@@ -16,7 +16,7 @@ class UpdateTagRequest extends FormRequest
         $tag = $this->route('tag');
 
         return [
-            'name' => 'required|string|max:50|unique:tags,name,' . $tag->id,
+            'name' => 'required|string|max:50|unique:tags,name,'.$tag->id,
         ];
     }
 

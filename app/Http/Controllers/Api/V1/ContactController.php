@@ -19,7 +19,7 @@ class ContactController extends Controller
 
         $query = Contact::with(['category', 'tags']);
 
-        if (!empty($validated['keyword'])) {
+        if (! empty($validated['keyword'])) {
             $keyword = $validated['keyword'];
 
             $query->where(function ($q) use ($keyword) {
@@ -37,7 +37,7 @@ class ContactController extends Controller
             $query->where('category_id', $validated['category_id']);
         }
 
-        if (!empty($validated['date'])) {
+        if (! empty($validated['date'])) {
             $query->whereDate('created_at', $validated['date']);
         }
 

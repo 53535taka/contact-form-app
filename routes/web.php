@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\TagController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\TagController;
+use Illuminate\Support\Facades\Route;
 
 // お問い合わせ入力画面
 Route::get('/', [ContactController::class, 'index']);
@@ -24,6 +24,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
     Route::get('/admin/contacts/{contact}', [AdminController::class, 'show'])->name('admin.contacts.show');
     Route::delete('/admin/contacts/{contact}', [AdminController::class, 'destroy'])->name('admin.contacts.destroy');
+
+    // CSVエクスポート
+    Route::get('/contacts/export', [ContactController::class, 'export'])->name('contacts.export');
 
     // タグ管理
     Route::post('/admin/tags', [TagController::class, 'store'])->name('admin.tags.store');
